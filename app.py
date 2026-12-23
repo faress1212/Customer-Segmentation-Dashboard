@@ -14,10 +14,7 @@ from dash import Dash, dcc, html, Input, Output
 from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import silhouette_score
-
-# ---------------------------------------------------------------------------
 # Brand colors (navy + gold)
-# ---------------------------------------------------------------------------
 NAVY = "#0A1F44"
 NAVY_LIGHT = "#12294F"
 GOLD = "#F5A623"
@@ -33,10 +30,7 @@ CLUSTER_LABELS = {
     3: "Missed Opportunity (High Income, Low Spending)",
     4: "Cautious (Low Income, Low Spending)",
 }
-
-# ---------------------------------------------------------------------------
 # Load data + run clustering
-# ---------------------------------------------------------------------------
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 df = pd.read_csv(os.path.join(BASE_DIR, "Mall_Customers.csv"))
 
@@ -61,10 +55,7 @@ cluster_summary = (
     .reset_index()
 )
 cluster_summary["Segment"] = cluster_summary["Cluster"].map(CLUSTER_LABELS)
-
-# ---------------------------------------------------------------------------
 # App
-# ---------------------------------------------------------------------------
 app = Dash(__name__)
 app.title = "Customer Segmentation Dashboard | Fares Shawat"
 server = app.server  # needed for gunicorn / Railway
@@ -296,11 +287,7 @@ app.layout = html.Div(
         ),
     ],
 )
-
-
-# ---------------------------------------------------------------------------
 # Callbacks
-# ---------------------------------------------------------------------------
 @app.callback(
     Output("scatter-plot", "figure"),
     Output("bar-chart", "figure"),
